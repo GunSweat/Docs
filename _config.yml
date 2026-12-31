@@ -1,0 +1,12 @@
+title: GunSweat Docs
+description: How GunSweat's projects work, explained simply and then in detail.
+url: https://gunsweat.github.io
+baseurl: /Docs
+markdown: kramdown
+exclude: [README.md]
+projects:
+  - {id: mobilescreen, name: MobileScreen, repo: MobileScreen, line: "Your PC screen on your phone, or your phone screen on your PC."}
+  - {id: mobilemic, name: MobileMic, repo: MobileMic, line: "Your Android phone as the microphone of your PC."}
+  - {id: pmb, name: PMB, repo: PMB-PcMobileBridge, line: "The connection between PC and phone that both apps run on."}
+  - {id: easymic, name: EasyMic, repo: EasyMic, line: "A virtual mic for Linux that cleans up the real one."}
+  - {id: fakehorizon, name: FakeHorizon, repo: FakeHorizon, line: "Joins Horizon-only Minecraft servers with a normal client."}

@@ -1,0 +1,7 @@
+<figure class="talk">
+<div class="ends"><b>{{ page.talk.left }}</b><b>{{ page.talk.right }}</b></div>
+<ol>
+{% for s in page.talk.steps %}<li class="{{ s.dir }}"><span class="hide">{% if s.dir == "right" %}{{ page.talk.left }} to {{ page.talk.right }}: {% elsif s.dir == "left" %}{{ page.talk.right }} to {{ page.talk.left }}: {% endif %}</span><span class="msg">{{ s.text }}</span>{% unless s.dir contains "note" %}<i aria-hidden="true"></i>{% endunless %}</li>
+{% endfor %}</ol>
+<button type="button" class="again" hidden>Play again</button>
+</figure>

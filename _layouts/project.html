@@ -1,0 +1,20 @@
+---
+layout: default
+---
+{% for p in site.projects %}{% if p.id == page.project %}
+<div class="hero">
+  <picture><source media="(prefers-color-scheme: light)" srcset="{{ site.baseurl }}/assets/icons/{{ p.id }}-light.svg"><img src="{{ site.baseurl }}/assets/icons/{{ p.id }}-dark.svg" width="230" height="190" alt=""></picture>
+  <div>
+    <h1><span class="hide">{{ p.name }}</span>{% include title/{{ p.id }}.svg %}</h1>
+    <p>{{ page.lead }}</p>
+    <p class="buttons"><a class="button main" href="https://github.com/GunSweat/{{ p.repo }}/releases/latest">Download</a> <a class="button" href="https://github.com/GunSweat/{{ p.repo }}">Source code</a></p>
+  </div>
+</div>
+{% endif %}{% endfor %}
+<div class="page">
+  <aside class="toc" aria-label="On this page"></aside>
+  <main id="main">
+{{ content }}
+<p class="edit"><a href="https://github.com/GunSweat/Docs/edit/main/{{ page.project }}/index.md">Suggest a change to this page</a></p>
+  </main>
+</div>

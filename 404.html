@@ -1,0 +1,18 @@
+---
+layout: default
+title: Page not found
+permalink: /404.html
+---
+<main id="main" class="home">
+  <h1>This page does not exist</h1>
+  <p class="intro">Pick a project from the menu above, or go to the <a href="{{ site.baseurl }}/">start page</a>.</p>
+</main>
+<script>
+// /Docs/MobileScreen should work as well as /Docs/mobilescreen/
+(function () {
+  var ids = [{% for p in site.projects %}"{{ p.id }}",{% endfor %}];
+  var last = location.pathname.replace(/\/+$/, '').split('/').pop();
+  if (last !== last.toLowerCase() && ids.indexOf(last.toLowerCase()) >= 0)
+    location.replace('{{ site.baseurl }}/' + last.toLowerCase() + '/');
+})();
+</script>

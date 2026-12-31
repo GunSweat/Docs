@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+<meta name="description" content="{{ page.description | default: site.description }}">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="{{ page.title | default: site.title }}">
+<meta property="og:description" content="{{ page.description | default: site.description }}">
+<link rel="icon" type="image/svg+xml" href="{{ site.baseurl }}/assets/favicon.svg">
+<link rel="stylesheet" href="{{ site.baseurl }}/assets/site.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="{{ site.baseurl }}/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="logo" href="{{ site.baseurl }}/" aria-label="GunSweat Docs, start page">{% include title/gunsweat.svg %}</a>
+  <nav aria-label="Projects">
+    {% for p in site.projects %}<a href="{{ site.baseurl }}/{{ p.id }}/"{% if p.id == page.project %} aria-current="page"{% endif %}>{{ p.name }}</a>
+    {% endfor %}
+  </nav>
+</header>
+{{ content }}
+<footer class="foot">
+  <a href="https://github.com/GunSweat">GitHub profile</a>
+  <a href="https://github.com/GunSweat/Docs">Source of this site</a>
+</footer>
+</body>
+</html>
