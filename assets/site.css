@@ -108,3 +108,10 @@ main .list{list-style:none;margin:2.5rem 0 0;padding:0}
   .list a{gap:1rem;align-items:flex-start}.list img{width:6rem}.list strong{font-size:1.2rem;line-height:1.3}
 }
 @media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+
+.get img{display:block;width:8.7rem;height:auto;margin-bottom:1.5rem}
+.get .buttons{display:flex;flex-wrap:wrap;gap:.75rem;margin:1.5rem 0 0}
+.get button.button{border:0;font-family:inherit;cursor:pointer}
+.get [hidden]{display:none}
+main .files{display:flex;flex-wrap:wrap;gap:.75rem;list-style:none;margin:0;padding:0}
+main .files li{margin:0}

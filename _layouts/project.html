@@ -7,7 +7,7 @@ layout: default
   <div>
     <h1><span class="hide">{{ p.name }}</span>{% include title/{{ p.id }}.svg %}</h1>
     <p>{{ page.lead }}</p>
-    <p class="buttons"><a class="button main" href="https://github.com/GunSweat/{{ p.repo }}/releases/latest">Download</a> <a class="button" href="https://github.com/GunSweat/{{ p.repo }}">Source code</a></p>
+    <p class="buttons"><a class="button main" href="{{ site.baseurl }}/{{ p.id }}/download/">Download</a> <a class="button" href="https://github.com/GunSweat/{{ p.repo }}">Source code</a></p>
   </div>
 </div>
 {% endif %}{% endfor %}
