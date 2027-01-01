@@ -1,6 +1,6 @@
-// Finds the newest release, downloads the file for this device, then goes back.
+// Finds the newest release, starts the download for this device, then goes straight back.
+// The page stays empty (see .quiet in _layouts/default.html) unless something has to be picked.
 (async () => {
-  const SECONDS = 5; // leaving too early would cancel the download
   const $ = id => document.getElementById(id);
   const { project, repo, home } = document.querySelector('.get').dataset;
   const releasePage = `https://github.com/GunSweat/${repo}/releases/latest`;
@@ -9,6 +9,7 @@
   const from = document.referrer.startsWith(location.origin + home) && !/\/download\/?$/.test(document.referrer);
   const back = from ? document.referrer : 'https://github.com/GunSweat';
   const place = from ? 'the previous page' : 'GitHub';
+  const show = () => document.documentElement.classList.remove('quiet');
   $('back').href = back;
   $('back').textContent = `Back to ${place}`;
 
@@ -39,30 +40,33 @@
     ],
   };
 
-  let timer;
-  const stop = () => { clearInterval(timer); $('stay').hidden = true; };
-
-  const download = file => {
-    clearInterval(timer);
-    location.href = file.url; // a file, so this page stays open
-    let left = SECONDS;
-    const text = () => {
-      $('say').textContent = `Your download is starting: ${file.label}.`;
-      $('back').textContent = `Back to ${place} (${left})`;
-    };
-    text();
-    $('leave').hidden = $('stay').hidden = false;
-    timer = setInterval(() => {
-      if (--left > 0) return text();
-      stop();
-      location.replace(back);
-    }, 1000);
+  // Going back in history shows the old page at once, at the same scroll position
+  const leave = () => {
+    const known = from || document.referrer.startsWith('https://github.com/');
+    if (!known || history.length < 2) return location.replace(back);
+    const plan = setTimeout(() => location.replace(back), 1500);
+    addEventListener('pagehide', () => clearTimeout(plan), { once: true });
+    history.back();
   };
-  $('stay').addEventListener('click', () => {
-    stop();
-    $('back').textContent = `Back to ${place}`;
-    $('say').textContent = 'The download keeps running. Wrong file? Pick another one below.';
-  });
+  // Coming here with the browser's forward button
+  addEventListener('pageshow', e => { if (e.persisted) show(); });
+
+  const wait = ms => new Promise(done => setTimeout(done, ms));
+  const download = async file => {
+    $('say').textContent = `Your download is starting: ${file.label}.`;
+    $('leave').hidden = false;
+    location.href = file.url; // a file, so this page stays open
+    // Leaving before GitHub has answered would cancel the download. A page cannot see that
+    // answer, so ask for the same address a second time, without the file itself.
+    const probe = new AbortController();
+    await Promise.race([
+      fetch(file.url, { method: 'HEAD', mode: 'no-cors', cache: 'no-store', signal: probe.signal }).catch(() => wait(4000)),
+      wait(8000),
+    ]);
+    probe.abort();
+    await wait(400);
+    leave();
+  };
 
   const list = (title, files) => {
     $('files-title').textContent = title;
@@ -107,7 +111,8 @@
       .map(a => ({ ...a, label: `Minecraft ${a.version}` }));
     if (!files.length) return location.replace(releasePage);
     $('say').textContent = 'Which Minecraft version do you play? Only 26.x can join Horizon servers.';
-    return list('Minecraft version', files);
+    list('Minecraft version', files);
+    return show();
   }
 
   const files = kinds[project].flatMap(([pattern, label, target]) => {
@@ -122,4 +127,5 @@
   }
   $('say').textContent = `There is no version for ${device}. You can still download one for another device.`;
   list('Files', files);
+  show();
 })();

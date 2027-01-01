@@ -6,10 +6,10 @@ layout: default
   <picture><source media="(prefers-color-scheme: light)" srcset="{{ site.baseurl }}/assets/icons/{{ p.id }}-light.svg"><img src="{{ site.baseurl }}/assets/icons/{{ p.id }}-dark.svg" width="139" height="115" alt=""></picture>
   <h1>Download {{ p.name }}</h1>
   <div role="status"><p class="intro" id="say">Looking for the newest version.</p></div>
-  <p class="buttons" id="leave" hidden><button type="button" class="button" id="stay">Stay on this page</button> <a class="button" id="back" href="https://github.com/GunSweat">Back to GitHub</a></p>
+  <p class="buttons" id="leave" hidden><a class="button" id="back" href="https://github.com/GunSweat">Back to GitHub</a></p>
   <section id="files" hidden><h2 id="files-title">Other files</h2><ul class="files"></ul></section>
   <p class="edit"><a href="https://github.com/GunSweat/{{ p.repo }}/releases/latest">All files on the release page</a></p>
   <noscript><p>The automatic download needs JavaScript. Use the release page instead.</p></noscript>
 </main>
-<script src="{{ site.baseurl }}/assets/download.js" defer></script>
+<script src="{{ site.baseurl }}/assets/download.js?{{ site.time | date: '%s' }}" defer></script>
 {% endif %}{% endfor %}

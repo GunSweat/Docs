@@ -11,7 +11,15 @@
 <link rel="icon" type="image/svg+xml" href="{{ site.baseurl }}/assets/favicon.svg">
 <link rel="stylesheet" href="{{ site.baseurl }}/assets/site.css">
 <script>document.documentElement.classList.add('js')</script>
-<script src="{{ site.baseurl }}/assets/site.js" defer></script>
+{% if page.layout == 'download' %}<link rel="preconnect" href="https://api.github.com" crossorigin>
+<link rel="preconnect" href="https://github.com">
+<style>html{background:#0d1117}@media (prefers-color-scheme:light){html{background:#fff}}.quiet body{visibility:hidden}</style>
+<script>
+// Stay empty while the download starts. Show the page only if that takes long or needs a choice.
+document.documentElement.classList.add('quiet');
+setTimeout(function () { document.documentElement.classList.remove('quiet'); }, 5000);
+</script>
+{% endif %}<script src="{{ site.baseurl }}/assets/site.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
